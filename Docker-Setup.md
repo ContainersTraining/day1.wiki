@@ -2,6 +2,10 @@ DGSI Docker Training DAY 1
 ==========================
 # Docker introduction
 
+# Docker Hello World!
+
+[Hello World](docker-hello-world.gif)
+
 ## Virtualization vs. Isolation
 
 ## Monolithic/Waterfall deployment vs. Continuous Deployment
