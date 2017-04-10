@@ -4,7 +4,7 @@ DGSI Docker Training DAY 1
 
 # Docker Hello World!
 
-![Docker Hello World!](docker-hello-world.gif)
+\![Docker Hello World!](docker-hello-world.gif)
 
 ## Virtualization vs. Isolation
 
