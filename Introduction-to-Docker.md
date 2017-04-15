@@ -1,6 +1,8 @@
+<!-- $theme: default -->
+
 <!-- $size: A4 -->
 
-# DGSI ![27%](docker-stamp.png) Training DAY 1
+# DGSI ![](docker-stamp-25pct.png) Training DAY 1
 
 * 9:00 - 10:20 *[Presentation]*
   * **Introduction: why, what, where, how, platforms, setup**
@@ -21,6 +23,14 @@
 
 ## Virtualization vs. Isolation
 
+![](virtualization-vs-isolation.png)
+
+---
+
+## Virtualization vs. Isolation
+
+![](virtualization-vs-isolation-2.png)
+
 ---
 
 ## Monolithic/Waterfall deployment vs. Continuous Deployment
@@ -32,6 +42,35 @@
 ---
 
 ## What Docker is \& What is not
+
+* Run everywhere
+  * Regardless of kernel version (2.6.32+)
+  * Regardless of host distro
+  * Physical or virtual, cloud or not
+  * Container and host architecture must match*
+
+
+* Run anything
+  * If it can run on the host, it can run in the container
+  * i.e. if it can run on a Linux kernel, it can run
+
+---
+
+## What Docker is \& What is not
+
+* High Level—It’s a lightweight VM
+  * Own process space
+  * Own network interface
+  * Can run stuff as root
+  * Can have its own /sbin/init (different from host)
+  * \<\<machine container\>\>
+
+* Low Level—It’s  chroot on steroids
+  * Can also not have its own /sbin/init
+  * Container=isolated processes
+  * Share kernel with host
+  * No device emulation (neither HVM nor PV) from host)
+  * \<\<application container\>\>
 
 ---
 
@@ -70,6 +109,8 @@
 <!-- footer: Docker Basics -->
 
 # Docker basics
+
+![](docker-mechanics.png)
 
 ---
 
