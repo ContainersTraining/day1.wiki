@@ -2,7 +2,7 @@
 
 <!-- $size: A4 -->
 
-# DGSI ![](docker-stamp-25pct.png) Training DAY 1
+# DGSI ![](docker-stamp-25pct.png) Training DAY 1 [Get PDF](docker-training-introduction.pdf)
 
 * 9:00 - 10:20 *[Presentation]*
   * **Introduction: why, what, where, how, platforms, setup**
