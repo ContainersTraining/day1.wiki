@@ -1,4 +1,5 @@
 <!-- $size: A4 -->
+
 # DGSI ![27%](docker-stamp.png) Training DAY 1
 
 * 9:00 - 10:20 *[Presentation]*
@@ -20,13 +21,11 @@
 
 ## Virtualization vs. Isolation
 
-
 ---
 
 ## Monolithic/Waterfall deployment vs. Continuous Deployment
 
 ---
-
 
 ## Large applications vs. Microservices
 
@@ -69,15 +68,16 @@
 ---
 
 <!-- footer: Docker Basics -->
+
 # Docker basics
 
 ---
 
-# Gestion du réseau avec Docker (IP du container , IP extérieur, mapping des ports, connectivité, etc.).
+# Gestion du réseau avec Docker (IP du container , IP extérieur, mapping des ports, connectivité)
 
 ---
 
-# Gestion de la sécurité dans Docker (container et sécurité applicative) et DockerBench.
+# Gestion de la sécurité dans Docker (container et sécurité applicative) et DockerBench
 
 ---
 
@@ -85,8 +85,8 @@
 
 ---
 
-# Exigences envers les développeurs, paramétrisation pour exécution de containers, déploiement .d'application, et processus de "dockerisation".
+# Exigences envers les développeurs, paramétrisation pour exécution de containers, déploiement .d'application, et processus de "dockerisation"
 
 ---
 
-# Persistance ou non des données, comment gérer ces données.
+# Persistance ou non des données, comment gérer ces données
