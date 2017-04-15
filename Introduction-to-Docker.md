@@ -1,5 +1,6 @@
 <!-- $size: A4 -->
 # DGSI ![27%](docker-stamp.png) Training DAY 1
+
 * 9:00 - 10:20 *[Presentation]*
   * **Introduction: why, what, where, how, platforms, setup**
 * 10:20 - 10:40 <span style="color:green">COFFEE BREAK</span>
@@ -16,27 +17,27 @@
 
 <!-- footer: Docker Introduction -->
 <!-- page_number: true -->
+
 ## Virtualization vs. Isolation
 
 
 ---
 
-# Introduction
 ## Monolithic/Waterfall deployment vs. Continuous Deployment
 
 ---
 
-# Introduction
+
 ## Large applications vs. Microservices
 
 ---
 
-# Introduction
 ## What Docker is \& What is not
 
 ---
 
 <!-- footer: Docker Setup -->
+
 # Docker machine
 
 * Linux
@@ -57,7 +58,6 @@
 
 ---
 
-# Introduction
 ## Docker Installation et configuration
 
 ## Linux
