@@ -21,27 +21,58 @@
 <!-- footer: Docker Introduction -->
 <!-- page_number: true -->
 
+## History
+
+##### 1979: Unix V7 *chroot*
+
+##### 2000: FreeBSD *Jails* system partitions with IP
+
+##### 2001: Linux VServer *Jails* resource partitions on patched Linux kernel
+
+##### 2004: Oracle (SUN) Solaris *Containers* system zones, cloning from ZFS
+
+##### 2006: Google Process *Containers* renamed to *cgroups*
+
+##### 2008: *Linux Containers* (LXC) using cgroups and namespaces
+
+##### 2013: Google's *Let Me Contain That For You* (LMCTFY)->*libcontainer*
+
+##### 2013: Docker, Docker CLI, Docker Hub = full ecosystem
+
+##### 2014 CoreOS Rkt *(Rocket)*
+
+---
+## Matrix from hell
+
+![](matrix-from-hell-gone.png)
+
+---
+
+## Shipping containers
+
+![](shipping-containers.png)
+
+---
+
+## Separation of Concerns
+
+![](separation-of-concerns.png)
+
+---
+
 ## Virtualization vs. Isolation
 
 ![](virtualization-vs-isolation.png)
 
 ---
 
-## Virtualization vs. Isolation
+## VMs vs. Docker containers
 
 ![](virtualization-vs-isolation-2.png)
 
 ---
 
-## Monolithic/Waterfall deployment vs. Continuous Deployment
-
----
-
-## Large applications vs. Microservices
-
----
-
-## What Docker is \& What is not
+## Why Docker
 
 * Run everywhere
   * Regardless of kernel version (2.6.32+)
@@ -56,7 +87,7 @@
 
 ---
 
-## What Docker is \& What is not
+## What is Docker
 
 * High Level—It’s a lightweight VM
   * Own process space
@@ -74,39 +105,47 @@
 
 ---
 
-<!-- footer: Docker Setup -->
+<!-- footer: Docker Architecture -->
 
-# Docker machine
+## Docker on Linux
 
-* Linux
-
-* Windows
-
-* Mac OS X
+![](docker-on-linux.png)
 
 ---
 
-# Docker platform specific constraints
+## Docker on Windows
 
-* Linux
-
-* Windows
-
-* Mac OS X
+![](docker-on-windows.png)
 
 ---
 
-## Docker Installation et configuration
+# Comparison Linux vs. Windows
+
+![](docker-linux-vs-windows.png)
+
+---
+
+## Docker on Mac OS X
+
+![90%](docker-for-mac-and-toolbox.png)
+
+---
+
+<!-- footer: Docker Installation et configuration -->
 
 ## Linux
 
+---
+
 ## Mac OS X
+
+---
 
 ## Windows
 
 ---
 
-<!-- footer: Docker Basics -->
+<!-- footer: Hands-On: Docker Basics -->
 
 # Docker basics
 
@@ -131,3 +170,13 @@
 ---
 
 # Persistance ou non des données, comment gérer ces données
+
+---
+
+## Monolithic/Waterfall deployment vs. Continuous Deployment
+
+---
+
+## Large applications vs. Microservices
+
+---
