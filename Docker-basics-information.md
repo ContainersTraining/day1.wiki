@@ -1,4 +1,3 @@
-Docker
 Inspect information about the system, images and containers
 ====================================================================
 
