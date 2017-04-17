@@ -104,8 +104,8 @@ Now you can try to search for the official image of Apache HTTPD server image wi
 
 ```bash
 $ sudo docker search -f "is-official=true" httpd
-INDEX       NAME             DESCRIPTION                     STARS OFFICIAL AUTOMATED
-docker.io   docker.io/httpd  The Apache HTTP Server Project  1032  [OK]
+INDEX     NAME            DESCRIPTION                    STARS OFFICIAL AUTOMATED
+docker.io docker.io/httpd The Apache HTTP Server Project 1032  [OK]
 ```
 
 ---
@@ -176,8 +176,8 @@ For more examples and ideas, visit:
 
 ```bash
 $ sudo docker images
-REPOSITORY              TAG         IMAGE ID            CREATED             SIZE
-docker.io/httpd         latest      278cd55ca6c5        3 weeks ago         176.9 MB
-docker.io/hello-world   latest      48b5124b2768        3 months ago        1.84 kB
+REPOSITORY            TAG     IMAGE ID       CREATED             SIZE
+docker.io/httpd       latest  278cd55ca6c5   3 weeks ago         176.9 MB
+docker.io/hello-world latest  48b5124b2768   3 months ago        1.84 kB
 ```
 
