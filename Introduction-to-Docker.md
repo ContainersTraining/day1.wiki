@@ -133,15 +133,67 @@
 
 <!-- footer: Docker Installation et configuration -->
 
-## Linux
+## Linux [(URL)](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux_atomic_host/7/html-single/getting_started_with_containers/)
+
+```bash
+$ subscription-manager register
+$ subscription-manager repos \
+                       --enable=rhel-7-server-rpms \
+                       --enable=rhel-7-server-extras-rpms \
+                       --enable=rhel-7-server-optional-rpms
+$ yum install docker \
+              device-mapper-libs device-mapper-event-libs
+$ systemctl start docker.service
+$ systemctl enable docker.service
+$ systemctl status docker.service
+    docker.service - Docker Application Container Engine
+       Loaded: loaded (/usr...stem/docker.service; enabled;...
+      Drop-in: /usr/lib/systemd/system/docker.service.d
+               |-flannel.conf
+       Active: active (running) since ...
+         Docs: http://docs.docker.com
+     Main PID: 13495 (sh)
+       CGroup: /system.slice/docker.service
+               └─13495 /bin/sh -c /usr/bin/docker-current ...
+    ...
+
+```
 
 ---
 
-## Mac OS X
+## Mac OS X [(URL)](https://docs.docker.com/docker-for-mac/install/)
+
+![40%](docker-installation-mac.png)
 
 ---
 
-## Windows
+## Windows [(URL)](https://docs.microsoft.com/en-us/virtualization/windowscontainers/manage-docker/configure-docker-daemon)
+
+```powershell
+$version = (Invoke-WebRequest -UseBasicParsing
+https://raw.githubusercontent.com/docker/docker/master/VERSION).
+Content.Trim()
+
+Invoke-WebRequest
+"https://master.dockerproject.org/windows/amd64/docker-$($version).zip"
+-OutFile "$env:TEMP\docker.zip" -UseBasicParsing
+
+Expand-Archive -Path "$env:TEMP\docker.zip"
+               -DestinationPath $env:ProgramFiles
+
+$env:path += ";$env:ProgramFiles\Docker"
+
+$existingMachinePath = [Environment]::GetEnvironmentVariable(
+"Path",[System.EnvironmentVariableTarget]::Machine)
+
+[Environment]::SetEnvironmentVariable(
+"Path", $existingMachinePath + ";$env:ProgramFiles\Docker",
+[EnvironmentVariableTarget]::Machine)
+
+dockerd --register-service
+
+Start-Service Docker
+```
 
 ---
 
