@@ -124,7 +124,7 @@ WantedBy=multi-user.targe
 
 ---
 
-> **NOTE**:
+> :warning: **NOTE**:
 > If you modify docker.service systemd launcher script you have to reload systemd
 > and restart docker.service
 >
