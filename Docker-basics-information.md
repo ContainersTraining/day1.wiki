@@ -294,22 +294,22 @@ Registries: registry.access.redhat.com (secure), docker.io (secure)
 $ sudo docker images                        # List all pulled Docker images
 ```
 ```
-REPOSITORY                         TAG                 IMAGE ID            CREATED        SIZE
-docker.io/registry                 2                   136c8b16df20        11 days ago    33.17 MB
-training:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago    33.17 MB
-registry.access.redhat.com/rhel7   latest              59fd232b7e05        12 days ago    192.7 MB
-training:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago    192.7 MB
+REPOSITORY                         TAG     IMAGE ID            CREATED        SIZE
+docker.io/registry                 2       136c8b16df20        11 days ago    33.17 MB
+training:5000/dgsi/priv-registry   2       136c8b16df20        11 days ago    33.17 MB
+registry.access.redhat.com/rhel7   latest  59fd232b7e05        12 days ago    192.7 MB
+training:5000/dgsi/rhel            latest  59fd232b7e05        12 days ago    192.7 MB
 ```
 
 ```bash
 $ sudo docker images -a                     # List all Docker images + layers
 ```
 ```
-REPOSITORY                         TAG                 IMAGE ID            CREATED        SIZE
-docker.io/registry                 2                   136c8b16df20        11 days ago    33.17 MB
-training:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago    33.17 MB
-registry.access.redhat.com/rhel7   latest              59fd232b7e05        12 days ago    192.7 MB
-training:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago    192.7 MB
+REPOSITORY                         TAG     IMAGE ID            CREATED        SIZE
+docker.io/registry                 2       136c8b16df20        11 days ago    33.17 MB
+training:5000/dgsi/priv-registry   2       136c8b16df20        11 days ago    33.17 MB
+registry.access.redhat.com/rhel7   latest  59fd232b7e05        12 days ago    192.7 MB
+training:5000/dgsi/rhel            latest  59fd232b7e05        12 days ago    192.7 MB
 ```
 
 ```bash
