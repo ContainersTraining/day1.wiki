@@ -1,4 +1,4 @@
-Docker    
+Docker
 Inspect information about the system, images and containers
 ====================================================================
 
@@ -110,7 +110,7 @@ WantedBy=multi-user.targe
 The configuration of the docker service can be customized via
 
 ```bash
-cat /etc/sysconfig/docker
+$ cat /etc/sysconfig/docker
 # /etc/sysconfig/docker
 
 # Modify these options if you want to change the way the docker daemon runs
