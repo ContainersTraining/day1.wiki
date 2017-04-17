@@ -251,7 +251,9 @@ Storage Driver: devicemapper
  Deferred Deletion Enabled: false
  Deferred Deleted Device Count: 0
  Data loop file: /var/lib/docker/devicemapper/devicemapper/data
- WARNING: Usage of loopback devices is strongly discouraged for production use. Use `--storage-opt dm.thinpooldev` to specify a custom block storage device.
+ WARNING:
+ Usage of loopback devices is strongly discouraged for production use.
+ Use `--storage-opt dm.thinpooldev` to specify a custom block storage device.
  Metadata loop file: /var/lib/docker/devicemapper/devicemapper/metadata
  Library Version: 1.02.135-RHEL7 (2016-11-16)
 Logging Driver: journald
@@ -290,39 +292,39 @@ Registries: registry.access.redhat.com (secure), docker.io (secure)
 $ sudo docker images                                         # List all pulled Docker images
 ```
 ```
-REPOSITORY                                       TAG                 IMAGE ID            CREATED             SIZE
-docker.io/registry                               2                   136c8b16df20        11 days ago         33.17 MB
-training.rcconsult.biz:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago         33.17 MB
-registry.access.redhat.com/rhel7                 latest              59fd232b7e05        12 days ago         192.7 MB
-training.rcconsult.biz:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago         192.7 MB
+REPOSITORY                         TAG                 IMAGE ID            CREATED        SIZE
+docker.io/registry                 2                   136c8b16df20        11 days ago    33.17 MB
+training:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago    33.17 MB
+registry.access.redhat.com/rhel7   latest              59fd232b7e05        12 days ago    192.7 MB
+training:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago    192.7 MB
 ```
 
 ```bash
 $ sudo docker images -a                                      # List all Docker images + layers
 ```
 ```
-REPOSITORY                                       TAG                 IMAGE ID            CREATED             SIZE
-docker.io/registry                               2                   136c8b16df20        11 days ago         33.17 MB
-training.rcconsult.biz:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago         33.17 MB
-registry.access.redhat.com/rhel7                 latest              59fd232b7e05        12 days ago         192.7 MB
-training.rcconsult.biz:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago         192.7 MB
+REPOSITORY                         TAG                 IMAGE ID            CREATED        SIZE
+docker.io/registry                 2                   136c8b16df20        11 days ago    33.17 MB
+training:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago    33.17 MB
+registry.access.redhat.com/rhel7   latest              59fd232b7e05        12 days ago    192.7 MB
+training:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago    192.7 MB
 ```
 
 ```bash
 $ sudo docker ps                                            # List running Docker containers
 ```
 ```sh
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
-322e89808cbc        registry:2          "/entrypoint.sh /etc/"   21 hours ago        Up 21 hours         0.0.0.0:5000->5000/tcp   registry
+CONTAINER ID IMAGE      COMMAND                CREATED       STATUS       PORTS                  NAMES
+322e89808cbc registry:2 "/entrypoint.sh /etc/" 21 hours ago  Up 21 hours  0.0.0.0:5000->5000/tcp registry
 ```
 
 ```bash
 $ sudo docker ps -a                                         # List all Docker containers run so far
 ```
 ```sh
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                    PORTS                    NAMES
-322e89808cbc        registry:2          "/entrypoint.sh /etc/"   21 hours ago        Up 21 hours               0.0.0.0:5000->5000/tcp   registry
-7a47a2be2732        registry:2          "htpasswd -Bbn dgsi d"   21 hours ago        Exited (0) 21 hours ago                            amazing_saha
+CONTAINER ID IMAGE       COMMAND                CREATED      STATUS        PORTS                  NAMES
+322e89808cbc registry:2  "/entrypoint.sh /etc/" 21 hours ago Up 21 hours   0.0.0.0:5000->5000/tcp registry
+7a47a2be2732 registry:2  "htpasswd -Bbn dgsi d" 21 hours ago Exited (0)...                        amazing_saha
 ```
 
 ---
