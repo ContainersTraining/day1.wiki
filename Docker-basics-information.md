@@ -125,6 +125,7 @@ WantedBy=multi-user.targe
 ---
 
 > :warning: **NOTE**:
+>
 > If you modify docker.service systemd launcher script you have to reload systemd
 > and restart docker.service
 >
@@ -189,7 +190,8 @@ ADD_REGISTRY='--add-registry registry.access.redhat.com'
 
 ---
 
-> **NOTE**:
+> :warning: **NOTE**:
+>
 > If you modify docker configuration script you have to restart docker.service
 >
 >     $ sudo systemctl restart docker.service
