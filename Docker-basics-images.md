@@ -103,8 +103,8 @@ Now you can try to search for the official image of Apache HTTPD server image wi
 
 ```bash
 $ sudo docker search -f "is-official=true" httpd
-INDEX       NAME              DESCRIPTION                      STARS     OFFICIAL   AUTOMATED
-docker.io   docker.io/httpd   The Apache HTTP Server Project   1032      [OK]
+INDEX       NAME             DESCRIPTION                     STARS OFFICIAL AUTOMATED
+docker.io   docker.io/httpd  The Apache HTTP Server Project  1032  [OK]
 ```
 
 ---
@@ -128,8 +128,8 @@ Digest: sha256:fc9b21c3faf2e1aa4cbe91d60df40a0d30ff151d8a5f5228d77fe5e0a18fa3c2
 
 ```bash
 $ sudo docker images
-REPOSITORY         TAG            IMAGE ID            CREATED             SIZE
-docker.io/httpd    latest         278cd55ca6c5        3 weeks ago         176.9 MB
+REPOSITORY         TAG       IMAGE ID            CREATED             SIZE
+docker.io/httpd    latest    278cd55ca6c5        3 weeks ago         176.9 MB
 ```
 
 Now we are ready to run the official Docker image for Apache HTTPD
