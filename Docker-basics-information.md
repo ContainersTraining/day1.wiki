@@ -28,7 +28,9 @@ active
 ---
 
 ```bash
-$ sudo systemctl status docker.service -l
+$ sudo systemctl status docker.service
+```
+```sh
 ● docker.service - Docker Application Container Engine
    Loaded: loaded (/usr/lib/systemd/system/docker.service; enabled; vendor preset: disabled)
    Active: active (running) since Fri 2017-04-14 01:06:31 UTC; 3 days ago
@@ -58,6 +60,8 @@ srw-rw----. root root           system_u:object_r:container_var_run_t:s0 docker.
 
 ```bash
 $ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep -i 'error|fail|warn|fatal'
+```
+```sh
 .
 .
 .
@@ -75,6 +79,8 @@ Apr 16 20:17:04 user00 dockerd-current[1818]: time="2017-04-16T20:17:04.26437478
 
 ```bash
 $ cat /etc/systemd/system/multi-user.target.wants/docker.service
+```
+```ini
 [Unit]
 Description=Docker Application Container Engine
 Documentation=http://docs.docker.com
@@ -132,6 +138,8 @@ The configuration of the docker service can be customized via
 
 ```bash
 $ cat /etc/sysconfig/docker
+```
+```bash
 # /etc/sysconfig/docker
 
 # Modify these options if you want to change the way the docker daemon runs
@@ -184,7 +192,7 @@ ADD_REGISTRY='--add-registry registry.access.redhat.com'
 > **NOTE**:
 > If you modify docker configuration script you have to restart docker.service
 >
->     $ sudo systemctk restart docker.service
+>     $ sudo systemctl restart docker.service
 >
 
 ---
