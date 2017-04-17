@@ -11,16 +11,16 @@ https://go.rcconsult.biz/shell
 
 with login credentials dgsi/Training2017
 
-![](shellinabox-auth.png)
+![](img/shellinabox-auth.png)
 
 Repeat your login credentials again on the login prompt.
 
-![](shellinabox-login.png)
+![](img/shellinabox-login.png)
 
 The ssh to Azure VM for training with credentials userXZ/DGSIuserXZXZ
 
-![](shellinabox-azure.png)
+![](img/shellinabox-azure.png)
 
 You can play now with docker and docker private secure registry
 
-![](shellinabox-dockervm.png)
+![](img/shellinabox-dockervm.png)
