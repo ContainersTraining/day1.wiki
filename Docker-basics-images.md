@@ -217,3 +217,44 @@ AH00489: Apache/2.4.25 (Unix) configured -- resuming normal operations
 [Mon Apr 17 22:32:03.211216 2017] [core:notice] [pid 1:tid 139691907590016]
 AH00094: Command line: 'httpd -D FOREGROUND'
 ```
+
+There are issues, but it seem it is operational let's test if the Apache HTTPD is up and running in the container
+
+```bash
+$ sudo docker exec 8eaef3aed126 ps -ef | grep httpd
+root          1      0  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+daemon        8      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+daemon        9      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+daemon       10      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+```
+
+It seem running well, so let's see what is the IP address of the container
+
+```bash
+$ sudo docker inspect 8eaef3aed126 | grep '"IPAddress":'
+            "IPAddress": "172.17.0.3",
+                    "IPAddress": "172.17.0.3",
+```
+
+Let's chekc if the container is reachable
+
+```bash
+[user00@user00 ~]$ ping -c 3 172.17.0.3
+PING 172.17.0.3 (172.17.0.3) 56(84) bytes of data.
+64 bytes from 172.17.0.3: icmp_seq=1 ttl=64 time=0.052 ms
+64 bytes from 172.17.0.3: icmp_seq=2 ttl=64 time=0.064 ms
+64 bytes from 172.17.0.3: icmp_seq=3 ttl=64 time=0.052 ms
+
+--- 172.17.0.3 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1999ms
+rtt min/avg/max/mdev = 0.052/0.056/0.064/0.005 ms
+```
+
+Let's test if Apache works inside the container
+
+```bash
+[user00@user00 ~]$ curl http://172.17.0.3
+```
+```html
+<html><body><h1>It works!</h1></body></html>
+```
