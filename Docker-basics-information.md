@@ -16,12 +16,16 @@ Name        : docker-common
 Name        : docker-rhel-push-plugin
 ```
 
+---
+
 #### 1.2 Is Docker running?
 
 ```bash
 $ sudo systemctl is-active docker
 active
 ```
+
+---
 
 ```bash
 $ sudo systemctl status docker.service -l
@@ -39,7 +43,18 @@ $ sudo systemctl status docker.service -l
            └─116107 /usr/bin/docker-containerd-shim-current 322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162 /var/run/docker/libcontainerd/322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162 /usr/libexec/docker/docker-runc-current
 ```
 
+---
+
 #### 1.3 Is Docker running OK?
+
+```bash
+$ ls -laFZ /var/run/ | grep docker
+drwxr-xr-x. root root           system_u:object_r:container_var_run_t:s0 docker/
+-rw-r--r--. root root           system_u:object_r:container_var_run_t:s0 docker.pid
+srw-rw----. root root           system_u:object_r:container_var_run_t:s0 docker.sock=
+```
+
+---
 
 ```bash
 $ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep -i 'error|fail|warn|fatal'
@@ -47,12 +62,14 @@ $ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep -i 'error|fail|warn|fatal
 .
 .
 Apr 16 20:16:44 user00 dockerd-current[1818]: time="2017-04-16T20:16:44Z" level=warning msg="No HTTP secret provided - generated random secret. This may cause problems with uploads if multiple registries are behind a load-balancer. To provide a shared secret, fill in http.secret in the configuration file or set the REGISTRY_HTTP_SECRET environment variable." go.version=go1.7.3 instance.id=7e2c4642-041d-493d-97dc-ae32742a58f8 version=v2.6.1
-Apr 16 20:16:44 user00 dockerd-current[1818]: time="2017-04-16T20:16:44Z" level=fatal msg="open /certs/fullchain.pem: no such file or directory" 
+Apr 16 20:16:44 user00 dockerd-current[1818]: time="2017-04-16T20:16:44Z" level=fatal msg="open /certs/fullchain.pem: no such file or directory"
 Apr 16 20:17:04 user00 dockerd-current[1818]: time="2017-04-16T20:17:04.264374789Z" level=error msg="Error setting up exec command in container 6f555c79c7c8: Container 6f555c79c7c80f61be4340c94452d107dafe58578b67006a6165a2a35273e029 is restarting, wait until the container is running"
 .
 .
 .
 ```
+
+---
 
 #### 1.4 Is Docker config OK?
 
@@ -99,6 +116,8 @@ MountFlags=slave
 WantedBy=multi-user.targe
 ```
 
+---
+
 > **NOTE**:
 > If you modify docker.service systemd launcher script you have to reload systemd
 > and restart docker.service
@@ -106,6 +125,8 @@ WantedBy=multi-user.targe
 >     $ sudo systemctl daemon-reload
 >     $ sudo systemctk restart docker.service
 >
+
+---
 
 The configuration of the docker service can be customized via
 
@@ -158,11 +179,15 @@ ADD_REGISTRY='--add-registry registry.access.redhat.com'
 #DOCKER_CONTAINERD_SHIM_BINARY=/usr/bin/docker-containerd-shim-latest
 ```
 
+---
+
 > **NOTE**:
 > If you modify docker configuration script you have to restart docker.service
 >
 >     $ sudo systemctk restart docker.service
 >
+
+---
 
 #### 1.5 Is Docker running?
 #### 1.6 Is Docker running?
