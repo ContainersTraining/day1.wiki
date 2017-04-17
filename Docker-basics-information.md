@@ -66,9 +66,9 @@ $ sudo systemctl status docker.service
 
 ```bash
 $ ls -laFZ /var/run/ | grep docker
-drwxr-xr-x. root root           system_u:object_r:container_var_run_t:s0 docker/
--rw-r--r--. root root           system_u:object_r:container_var_run_t:s0 docker.pid
-srw-rw----. root root           system_u:object_r:container_var_run_t:s0 docker.sock=
+drwxr-xr-x. root root system_u:object_r:container_var_run_t:s0 docker/
+-rw-r--r--. root root system_u:object_r:container_var_run_t:s0 docker.pid
+srw-rw----. root root system_u:object_r:container_var_run_t:s0 docker.sock=
 ```
 
 ---
@@ -80,9 +80,19 @@ $ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep -i 'error|fail|warn|fatal
 .
 .
 .
-Apr 16 20:16:44 user00 dockerd-current[1818]: time="2017-04-16T20:16:44Z" level=warning msg="No HTTP secret provided - generated random secret. This may cause problems with uploads if multiple registries are behind a load-balancer. To provide a shared secret, fill in http.secret in the configuration file or set the REGISTRY_HTTP_SECRET environment variable." go.version=go1.7.3 instance.id=7e2c4642-041d-493d-97dc-ae32742a58f8 version=v2.6.1
-Apr 16 20:16:44 user00 dockerd-current[1818]: time="2017-04-16T20:16:44Z" level=fatal msg="open /certs/fullchain.pem: no such file or directory"
-Apr 16 20:17:04 user00 dockerd-current[1818]: time="2017-04-16T20:17:04.264374789Z" level=error msg="Error setting up exec command in container 6f555c79c7c8: Container 6f555c79c7c80f61be4340c94452d107dafe58578b67006a6165a2a35273e029 is restarting, wait until the container is running"
+Apr 16 20:16:44 user00 dockerd-current[1818]: time="2017-04-16T20:16:44Z"
+ level=warning
+ msg="No HTTP secret provided - generated random secret.
+      This may cause problems with uploads if multiple registries are behind a load-balancer.
+      To provide a shared secret, fill in http.secret in the configuration file or set the
+      REGISTRY_HTTP_SECRET environment variable." go.version=go1.7.3
+      instance.id=7e2c4642-041d-493d-97dc-ae32742a58f8 version=v2.6.1
+Apr 16 20:16:44 user00 dockerd-current[1818]: time="2017-04-16T20:16:44Z"
+ level=fatal msg="open /certs/fullchain.pem: no such file or directory"
+Apr 16 20:17:04 user00 dockerd-current[1818]: time="2017-04-16T20:17:04.264374789Z"
+ level=error msg="Error setting up exec command in container 6f555c79c7c8:
+                  Container 6f555c79c7c80f61be4340c94452d107dafe58578b67006a6165a2a35273e029
+                  is restarting, wait until the container is running"
 .
 .
 .
