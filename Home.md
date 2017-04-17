@@ -1,7 +1,7 @@
 # Welcome to the day1 training wiki!
 
 ## [Introduction to Docker](Introduction-to-Docker) [(Get PDF)](docker-training-introduction.pdf)
-## [Docker supported platforms](Docker-supported-platforms)
+## [Docker Basics - Information](Docker-basics-information)
 ## [Docker Architecture](Docker-Architecture)
 ## [Docker Setup](Docker-Setup)
 ## [Docker Networking](Docker-Networking)
