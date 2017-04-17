@@ -17,7 +17,7 @@ Repeat your login credentials again on the login prompt.
 
 ![](img/shellinabox-login.png)
 
-The ssh to Azure VM for training with credentials userXZ/DGSIuserXZXZ
+You can do ssh to Azure VM for training with credentials userXZ/DGSIuserXZXZ
 
 ![](img/shellinabox-azure.png)
 
