@@ -2,7 +2,7 @@
 
 <!-- $size: A4 -->
 
-# DGSI ![](docker-stamp-25pct.png) Training DAY 1 [Get PDF](docker-training-introduction.pdf)
+# DGSI ![](img/docker-stamp-25pct.png) Training DAY 1 [Get PDF](docker-training-introduction.pdf)
 
 * 9:00 - 10:20 *[Presentation]*
   * **Introduction: why, what, where, how, platforms, setup**
@@ -44,31 +44,31 @@
 ---
 ## Matrix from hell
 
-![](matrix-from-hell-gone.png)
+![](img/matrix-from-hell-gone.png)
 
 ---
 
 ## Shipping containers
 
-![](shipping-containers.png)
+![](img/shipping-containers.png)
 
 ---
 
 ## Separation of Concerns
 
-![](separation-of-concerns.png)
+![](img/separation-of-concerns.png)
 
 ---
 
 ## Virtualization vs. Isolation
 
-![](virtualization-vs-isolation.png)
+![](img/virtualization-vs-isolation.png)
 
 ---
 
 ## VMs vs. Docker containers
 
-![](virtualization-vs-isolation-2.png)
+![](img/virtualization-vs-isolation-2.png)
 
 ---
 
@@ -109,25 +109,25 @@
 
 ## Docker on Linux
 
-![](docker-on-linux.png)
+![](img/docker-on-linux.png)
 
 ---
 
 ## Docker on Windows
 
-![](docker-on-windows.png)
+![](img/docker-on-windows.png)
 
 ---
 
 # Comparison Linux vs. Windows
 
-![](docker-linux-vs-windows.png)
+![](img/docker-linux-vs-windows.png)
 
 ---
 
 ## Docker on Mac OS X
 
-![90%](docker-for-mac-and-toolbox.png)
+![90%](img/docker-for-mac-and-toolbox.png)
 
 ---
 
@@ -163,7 +163,7 @@ $ systemctl status docker.service
 
 ## Mac OS X [(URL)](https://docs.docker.com/docker-for-mac/install/)
 
-![40%](docker-installation-mac.png)
+![40%](img/docker-installation-mac.png)
 
 ---
 
@@ -201,7 +201,7 @@ Start-Service Docker
 
 # Docker basic workflow
 
-![](docker-mechanics.png)
+![](img/docker-mechanics.png)
 
 ---
 
