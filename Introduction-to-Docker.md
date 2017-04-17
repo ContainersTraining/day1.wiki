@@ -199,36 +199,9 @@ Start-Service Docker
 
 <!-- footer: Hands-On: Docker Basics -->
 
-# Docker basics
+# Docker basic workflow
 
 ![](docker-mechanics.png)
 
 ---
 
-# Gestion du réseau avec Docker (IP du container , IP extérieur, mapping des ports, connectivité)
-
----
-
-# Gestion de la sécurité dans Docker (container et sécurité applicative) et DockerBench
-
----
-
-# Gestion des ressources machines, limitations des ressources dans Docker ou Pod
-
----
-
-# Exigences envers les développeurs, paramétrisation pour exécution de containers, déploiement .d'application, et processus de "dockerisation"
-
----
-
-# Persistance ou non des données, comment gérer ces données
-
----
-
-## Monolithic/Waterfall deployment vs. Continuous Deployment
-
----
-
-## Large applications vs. Microservices
-
----
