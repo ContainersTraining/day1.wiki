@@ -1,0 +1,137 @@
+Manipulation of Docker images and containers
+============================================
+
+## Docker basic workflow
+
+![](img/docker-mechanics.png)
+
+---
+
+## Definitions
+
+### Docker Images
+
+A Docker image is the basic template for a Docker container. An image usually contains the OS and applications that readily installed. The Docker image is used to run the container, you can find many images with a variety of operating systems and software that has been installed in the Docker Hub https://hub.docker.com/.
+
+### Docker Container
+
+Docker Container is an image which can be read and written to that runs on top of the Docker image. Docker is using the union-file-system as backend for the container, any changes that are made in the container will be saved in a new layer above the base image. The container is the layer where we install applications in. Each container that runs isolated in the host machine and therefore, provides a secure application platform.
+
+### Docker Registry
+
+Docker registry is a repository for Docker images. It provides public and private repositories. The public Docker registry is called the Docker Hub. Here we can push and pull our own images.
+
+---
+
+## Find the registries used by Docker daemon to search for Docker images
+
+```bash
+$ sudo docker info | grep Registr
+Registry: https://registry.access.redhat.com/v1/
+Insecure Registries:
+Registries: registry.access.redhat.com (secure), docker.io (secure)
+```
+
+```bash
+$ sudo docker search rhel7.3
+INDEX        NAME                                                   DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
+docker.io    docker.io/audricdhoest/rhel7.3-msssqlserver            Microsoft SQL server 14                         0
+docker.io    docker.io/shuiliuwusheng/rhel7.3ssh_userpasswd_admin                                                   0
+redhat.com   registry.access.redhat.com/rhel7.3                     This platform image provides a minimal run...   0
+redhat.com   rhel7.3-beta/rhel7.3                                   This platform image provides a minimal run...   0
+```
+
+---
+
+## Docker Hub
+
+Point your browser to
+
+```
+https://hub.docker.com
+```
+
+![](img/docker-hub-page.png)
+
+and type search term on the search bar
+
+![](img/docker-hub-httpd.png)
+
+Docker is pushing now for its *Docker Store* hub
+
+![](img/docker-store-httpd.png)
+
+> :exclamation: **NOTE**
+>
+> Please read the Docker image documentation which often gives usefull hints how to run the given
+> container and also explains the configuration options for authentication, data and security
+
+Click on the Dockerfile link marked with red and ir brings as to Dockerfile
+source used for building this image
+
+```dockerfile
+FROM debian:jessie-backports
+
+# add our user and group first to make sure their IDs get assigned consistently, regardless of whatever dependencies get added
+#RUN groupadd -r www-data && useradd -r --create-home -g www-data www-data
+
+ENV HTTPD_PREFIX /usr/local/apache2
+ENV PATH $HTTPD_PREFIX/bin:$PATH
+RUN mkdir -p "$HTTPD_PREFIX" \
+	&& chown www-data:www-data "$HTTPD_PREFIX"
+WORKDIR $HTTPD_PREFIX
+
+# library for mod_http2
+ENV NGHTTP2_VERSION 1.18.1-1
+ENV OPENSSL_VERSION 1.0.2k-1~bpo8+1
+.
+.
+.
+```
+
+in GitHub project [https://github.com/docker-library/httpd](https://github.com/docker-library/httpd)
+
+> :exclamation: **NOTE**
+>
+> Checking the Docker's image Dockerfile gives deep insight how the image was created
+> and what extension and configuration options exist for it
+>
+> Especially impoartant parts are the ENV, EXPOSE and VOLUME directives
+
+Now you can try to search for the official image of Apache HTTPD server image with docker command
+
+```bash
+$ sudo docker search -f "is-official=true" httpd
+INDEX       NAME              DESCRIPTION                      STARS     OFFICIAL   AUTOMATED
+docker.io   docker.io/httpd   The Apache HTTP Server Project   1032      [OK]
+```
+
+---
+
+## Pull a Docker image
+
+```bash
+$ sudo docker pull docker.io/httpd
+Using default tag: latest
+Trying to pull repository docker.io/library/httpd ...
+latest: Pulling from docker.io/library/httpd
+6d827a3ef358: Pull complete
+b40da44b9cf6: Pull complete
+82a159e7f9b4: Pull complete
+2b315b9fb087: Pull complete
+26ea4a6a7b74: Pull complete
+68fbe3269d3a: Pull complete
+23c8a2c49c5d: Pull complete
+Digest: sha256:fc9b21c3faf2e1aa4cbe91d60df40a0d30ff151d8a5f5228d77fe5e0a18fa3c2
+```
+
+```bash
+$ sudo docker images
+REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
+docker.io/httpd        latest              278cd55ca6c5        3 weeks ago         176.9 MB
+```
+
+Now we are ready to run the official Docker image for Apache HTTPD
+
+##
+
