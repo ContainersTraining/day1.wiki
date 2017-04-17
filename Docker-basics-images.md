@@ -236,7 +236,7 @@ $ sudo docker inspect 8eaef3aed126 | grep '"IPAddress":'
                     "IPAddress": "172.17.0.3",
 ```
 
-Let's chekc if the container is reachable
+Let's check if the container is reachable
 
 ```bash
 [user00@user00 ~]$ ping -c 3 172.17.0.3
