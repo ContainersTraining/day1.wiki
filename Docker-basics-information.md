@@ -74,7 +74,7 @@ srw-rw----. root root system_u:object_r:container_var_run_t:s0 docker.sock=
 ---
 
 ```bash
-$ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep -i 'error|fail|warn|fatal'
+$ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep 'error|fail|warn|fatal'
 ```
 ```sh
 .
