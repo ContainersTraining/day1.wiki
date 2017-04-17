@@ -200,7 +200,7 @@ ADD_REGISTRY='--add-registry registry.access.redhat.com'
 #### 1.5 Docker information
 
 ```bash
-$ sudo docker version
+$ sudo docker version                       # Display Docker version
 ```
 ```yaml
 Client:
@@ -223,7 +223,7 @@ Server:
 ```
 
 ```bash
-$ sudo docker info
+$ sudo docker info                          # Display Docker system information
 ```
 ```yaml
 Containers: 2
@@ -289,7 +289,7 @@ Registries: registry.access.redhat.com (secure), docker.io (secure)
 #### 1.6 Docker containers (running?)
 
 ```bash
-$ sudo docker images                                         # List all pulled Docker images
+$ sudo docker images                        # List all pulled Docker images
 ```
 ```
 REPOSITORY                         TAG                 IMAGE ID            CREATED        SIZE
@@ -300,7 +300,7 @@ training:5000/dgsi/rhel            latest              59fd232b7e05        12 da
 ```
 
 ```bash
-$ sudo docker images -a                                      # List all Docker images + layers
+$ sudo docker images -a                     # List all Docker images + layers
 ```
 ```
 REPOSITORY                         TAG                 IMAGE ID            CREATED        SIZE
@@ -311,7 +311,7 @@ training:5000/dgsi/rhel            latest              59fd232b7e05        12 da
 ```
 
 ```bash
-$ sudo docker ps                                            # List running Docker containers
+$ sudo docker ps                            # List running Docker containers
 ```
 ```sh
 CONTAINER ID IMAGE      COMMAND                CREATED       STATUS       PORTS                  NAMES
@@ -319,7 +319,7 @@ CONTAINER ID IMAGE      COMMAND                CREATED       STATUS       PORTS 
 ```
 
 ```bash
-$ sudo docker ps -a                                         # List all Docker containers run so far
+$ sudo docker ps -a                         # List all Docker containers run so far
 ```
 ```sh
 CONTAINER ID IMAGE       COMMAND                CREATED      STATUS        PORTS                  NAMES
@@ -332,7 +332,7 @@ CONTAINER ID IMAGE       COMMAND                CREATED      STATUS        PORTS
 #### 1.7 Docker networks
 
 ```bash
-$ sudo docker network ls                                    # List Docker networks
+$ sudo docker network ls                    # List Docker networks
 ```
 ```
 NETWORK ID          NAME                DRIVER              SCOPE
@@ -342,7 +342,7 @@ addc0c70bb98        none                null                local
 ```
 
 ```bash
-$ ip addr                                                   # List Docker bridge network interface
+$ ip addr                                   # List Docker bridge network interface
 ```
 ```
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
