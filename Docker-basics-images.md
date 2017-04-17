@@ -181,3 +181,38 @@ docker.io/httpd       latest  278cd55ca6c5   3 weeks ago         176.9 MB
 docker.io/hello-world latest  48b5124b2768   3 months ago        1.84 kB
 ```
 
+## Run the official Docker image for Apache HTTPD 2.4
+
+Without looking at the image options in its official documentation we try running it
+
+```bash
+$ sudo docker run -d docker.io/httpd
+8eaef3aed126c23f94e57a5518acb73bc16f7bf3d316b0409f36771e3422f42b
+```
+
+We have executed Docker image as a new container in background `-d` option detaching
+if from terminal
+
+Let's see of the container is running
+
+```bash
+$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED  STATUS PORTS  NAMES
+8eaef3aed126 docker.io/httpd "httpd-foreground" 12s ago  Up 10s 80/tcp naughty_mayer
+```
+
+Let's see if container logs do nto show problems
+
+```bash
+$ sudo docker logs 8eaef3aed126
+AH00558:
+httpd: Could not reliably determine the server's fully qualified domain name,
+using 172.17.0.3. Set the 'ServerName' directive globally to suppress this message
+AH00558:
+httpd: Could not reliably determine the server's fully qualified domain name,
+using 172.17.0.3. Set the 'ServerName' directive globally to suppress this message
+[Mon Apr 17 22:32:03.210773 2017] [mpm_event:notice] [pid 1:tid 139691907590016]
+AH00489: Apache/2.4.25 (Unix) configured -- resuming normal operations
+[Mon Apr 17 22:32:03.211216 2017] [core:notice] [pid 1:tid 139691907590016]
+AH00094: Command line: 'httpd -D FOREGROUND'
+```
