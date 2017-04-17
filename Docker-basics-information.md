@@ -197,8 +197,214 @@ ADD_REGISTRY='--add-registry registry.access.redhat.com'
 
 ---
 
-#### 1.5 Is Docker running?
-#### 1.6 Is Docker running?
-#### 1.7 Is Docker running?
-#### 1.8 Is Docker running?
-#### 1.9 Is Docker running?
+#### 1.5 Docker information
+
+```bash
+$ sudo docker version
+```
+```yaml
+Client:
+ Version:         1.12.6
+ API version:     1.24
+ Package version: docker-common-1.12.6-16.el7.x86_64
+ Go version:      go1.7.4
+ Git commit:      3a094bd/1.12.6
+ Built:           Tue Mar 21 13:30:59 2017
+ OS/Arch:         linux/amd64
+
+Server:
+ Version:         1.12.6
+ API version:     1.24
+ Package version: docker-common-1.12.6-16.el7.x86_64
+ Go version:      go1.7.4
+ Git commit:      3a094bd/1.12.6
+ Built:           Tue Mar 21 13:30:59 2017
+ OS/Arch:         linux/amd64
+```
+
+```bash
+$ sudo docker info
+```
+```yaml
+Containers: 2
+ Running: 1
+ Paused: 0
+ Stopped: 1
+Images: 2
+Server Version: 1.12.6
+Storage Driver: devicemapper
+ Pool Name: docker-8:2-33621697-pool
+ Pool Blocksize: 65.54 kB
+ Base Device Size: 10.74 GB
+ Backing Filesystem: xfs
+ Data file: /dev/loop0
+ Metadata file: /dev/loop1
+ Data Space Used: 330.1 MB
+ Data Space Total: 107.4 GB
+ Data Space Available: 30.25 GB
+ Metadata Space Used: 921.6 kB
+ Metadata Space Total: 2.147 GB
+ Metadata Space Available: 2.147 GB
+ Thin Pool Minimum Free Space: 10.74 GB
+ Udev Sync Supported: true
+ Deferred Removal Enabled: false
+ Deferred Deletion Enabled: false
+ Deferred Deleted Device Count: 0
+ Data loop file: /var/lib/docker/devicemapper/devicemapper/data
+ WARNING: Usage of loopback devices is strongly discouraged for production use. Use `--storage-opt dm.thinpooldev` to specify a custom block storage device.
+ Metadata loop file: /var/lib/docker/devicemapper/devicemapper/metadata
+ Library Version: 1.02.135-RHEL7 (2016-11-16)
+Logging Driver: journald
+Cgroup Driver: systemd
+Plugins:
+ Volume: local
+ Network: bridge null overlay host
+ Authorization: rhel-push-plugin
+Swarm: inactive
+Runtimes: docker-runc runc
+Default Runtime: docker-runc
+Security Options: seccomp selinux
+Kernel Version: 3.10.0-514.16.1.el7.x86_64
+Operating System: Red Hat Enterprise Linux Server 7.3 (Maipo)
+OSType: linux
+Architecture: x86_64
+Number of Docker Hooks: 2
+CPUs: 8
+Total Memory: 27.47 GiB
+Name: user00
+ID: SZVU:5YIU:CVZI:7FJI:7AQB:SRZW:JXRK:ECXM:3SFY:SKAE:T3QZ:PO6E
+Docker Root Dir: /var/lib/docker
+Debug Mode (client): false
+Debug Mode (server): false
+Registry: https://registry.access.redhat.com/v1/
+Insecure Registries:
+ 127.0.0.0/8
+Registries: registry.access.redhat.com (secure), docker.io (secure)
+```
+
+---
+
+#### 1.6 Docker containers (running?)
+
+```bash
+$ sudo docker images                                         # List all pulled Docker images
+```
+```
+REPOSITORY                                       TAG                 IMAGE ID            CREATED             SIZE
+docker.io/registry                               2                   136c8b16df20        11 days ago         33.17 MB
+training.rcconsult.biz:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago         33.17 MB
+registry.access.redhat.com/rhel7                 latest              59fd232b7e05        12 days ago         192.7 MB
+training.rcconsult.biz:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago         192.7 MB
+```
+
+```bash
+$ sudo docker images -a                                      # List all Docker images + layers
+```
+```
+REPOSITORY                                       TAG                 IMAGE ID            CREATED             SIZE
+docker.io/registry                               2                   136c8b16df20        11 days ago         33.17 MB
+training.rcconsult.biz:5000/dgsi/priv-registry   2                   136c8b16df20        11 days ago         33.17 MB
+registry.access.redhat.com/rhel7                 latest              59fd232b7e05        12 days ago         192.7 MB
+training.rcconsult.biz:5000/dgsi/rhel            latest              59fd232b7e05        12 days ago         192.7 MB
+```
+
+```bash
+$ sudo docker ps                                            # List running Docker containers
+```
+```sh
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+322e89808cbc        registry:2          "/entrypoint.sh /etc/"   21 hours ago        Up 21 hours         0.0.0.0:5000->5000/tcp   registry
+```
+
+```bash
+$ sudo docker ps -a                                         # List all Docker containers run so far
+```
+```sh
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                    PORTS                    NAMES
+322e89808cbc        registry:2          "/entrypoint.sh /etc/"   21 hours ago        Up 21 hours               0.0.0.0:5000->5000/tcp   registry
+7a47a2be2732        registry:2          "htpasswd -Bbn dgsi d"   21 hours ago        Exited (0) 21 hours ago                            amazing_saha
+```
+
+---
+
+#### 1.7 Docker networks
+
+```bash
+$ sudo docker network ls                                    # List Docker networks
+```
+```
+NETWORK ID          NAME                DRIVER              SCOPE
+48f81e6715b0        bridge              bridge              local
+24b35c830b20        host                host                local
+addc0c70bb98        none                null                local
+```
+
+```bash
+$ ip addr                                                   # List Docker bridge network interface
+```
+```
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+    link/ether 00:0d:3a:26:1b:ad brd ff:ff:ff:ff:ff:ff
+    inet 10.0.0.4/24 brd 10.0.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::20d:3aff:fe26:1bad/64 scope link
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP
+    link/ether 02:42:f4:0c:83:6a brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::42:f4ff:fe0c:836a/64 scope link
+       valid_lft forever preferred_lft forever
+```
+
+```bash
+$ sudo docker network inspect bridge
+```
+```json
+[
+    {
+        "Name": "bridge",
+        "Id": "48f81e6715b04bbfa853e1641d5a8c2fe2f8de6a6ba54f372888db04b20f81a6",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Containers": {
+            "322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162": {
+                "Name": "registry",
+                "EndpointID": "280a8c07b6c52b9d542569ab49af21c30416d3180bb49ec9d7fc1cf58ec0b3ed",
+                "MacAddress": "02:42:ac:11:00:02",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {}
+    }
+]
+```
+
+---
