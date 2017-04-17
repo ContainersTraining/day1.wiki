@@ -1,4 +1,5 @@
-Docker - Inspect information about the system, images and containers
+Docker    
+Inspect information about the system, images and containers
 ====================================================================
 
 ## Docker engine information
