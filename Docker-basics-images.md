@@ -63,10 +63,11 @@ Docker is pushing now for its *Docker Store* hub
 
 > :exclamation: **NOTE**
 >
-> Please read the Docker image documentation which often gives usefull hints how to run the given
-> container and also explains the configuration options for authentication, data and security
+> Please read the Docker image documentation which often gives usefull hints
+> how to run the given container and also explains the configuration options for
+> authentication, data and security
 
-Click on the Dockerfile link marked with red and ir brings as to Dockerfile
+Click on the Dockerfile link marked with red and it brings you to the Dockerfile
 source used for building this image
 
 ```dockerfile
