@@ -201,7 +201,8 @@ CONTAINER ID IMAGE           COMMAND            CREATED  STATUS PORTS  NAMES
 8eaef3aed126 docker.io/httpd "httpd-foreground" 12s ago  Up 10s 80/tcp naughty_mayer
 ```
 
-Let's see if container logs do nto show problems
+Let's see if container logs do not show problems by passing the `CONTAINER ID` to `logs`
+Docker command
 
 ```bash
 $ sudo docker logs 8eaef3aed126
