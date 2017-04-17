@@ -38,15 +38,26 @@ $ sudo systemctl status docker.service
  Main PID: 1818 (dockerd-current)
    Memory: 21.6M
    CGroup: /system.slice/docker.service
-           ├─  1818 /usr/bin/dockerd-current --add-runtime docker-runc=/usr/libexec/docker/docker-runc-current --default-runtime=docker-runc
-             --authorization-plugin=rhel-push-plugin --exec-opt native.cgroupdriver=systemd
-             --userland-proxy-path=/usr/libexec/docker/docker-proxy-current --selinux-enabled
-             --log-driver=journald --signature-verification=false --add-registry
-             registry.access.redhat.com
-           ├─  1926 /usr/bin/docker-containerd-current -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --shim docker-containerd-shim --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libcontainerd/containerd --runtime docker-runc --runtime-args --systemd-cgroup=true
-           ├─115395 /usr/libexec/docker/docker-proxy-current -proto tcp -host-ip 0.0.0.0 -host-port 5000 -container-ip 172.17.0.2 -container-port 5000
-           ├─115401 /usr/bin/docker-containerd-shim-current 322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162 /var/run/docker/libcontainerd/322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162 /usr/libexec/docker/docker-runc-current
-           └─116107 /usr/bin/docker-containerd-shim-current 322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162 /var/run/docker/libcontainerd/322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162 /usr/libexec/docker/docker-runc-current
+           ├─  1818 /usr/bin/dockerd-current --add-runtime
+           |  docker-runc=/usr/libexec/docker/docker-runc-current --default-runtime=docker-runc
+           |  --authorization-plugin=rhel-push-plugin --exec-opt native.cgroupdriver=systemd
+           |  --userland-proxy-path=/usr/libexec/docker/docker-proxy-current --selinux-enabled
+           |  --log-driver=journald --signature-verification=false --add-registry
+           |  registry.access.redhat.com
+           ├─  1926 /usr/bin/docker-containerd-current
+           | -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --shim docker-containerd-shim
+           | --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libcontainerd/containerd
+           | --runtime docker-runc --runtime-args --systemd-cgroup=true
+           ├─115395 /usr/libexec/docker/docker-proxy-current -proto tcp -host-ip 0.0.0.0 -host-port 5000
+           | -container-ip 172.17.0.2 -container-port 5000
+           ├─115401 /usr/bin/docker-containerd-shim-current
+           | 322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162
+           | /var/run/docker/libcontainerd/322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162
+           | /usr/libexec/docker/docker-runc-current
+           └─116107 /usr/bin/docker-containerd-shim-current
+           | 322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162
+           | /var/run/docker/libcontainerd/322e89808cbcf7568a62e0268b98e3129fed61a37c92e828cd600b80f035a162
+           | /usr/libexec/docker/docker-runc-current
 ```
 
 ---
