@@ -42,7 +42,7 @@ $ sudo systemctl status docker.service -l
 #### 1.3 Is Docker running OK?
 
 ```bash
-$ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep -i 'error|fail|warn|fatal|crash'
+$ sudo journalctl _SYSTEMD_UNIT=docker.service | egrep -i 'error|fail|warn|fatal'
 .
 .
 .
