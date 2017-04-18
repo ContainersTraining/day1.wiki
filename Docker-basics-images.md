@@ -454,7 +454,7 @@ $ curl -s 172.17.0.4
 Login into secure private Docker training registry
 
 ```bash
-$ sudo docker login training.rccosnult.biz:5000
+$ sudo docker login training.rcconsult.biz:5000
 Username: xxxxx
 Password: yyyyy
 Login Succeeded
