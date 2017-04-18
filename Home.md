@@ -3,4 +3,4 @@
 ## [Introduction to Docker](Introduction-to-Docker) [(Get PDF)](docker-training-introduction.pdf)
 ## [Docker Basics - Information](Docker-basics-information)
 ## [Docker Basics - Images, Containers & Registry](Docker-basics-images)
-## [Docker Basic  - Container Networking](Docker-Networking)
+## [Docker Basics - Container Networking](Docker-Networking)
