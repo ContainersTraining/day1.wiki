@@ -90,8 +90,7 @@ root@c3a118637ba7:/usr/local/apache2# exit
 exit
 ```
 
-Let's add more hosts into the container, i.e. we can add as many as needed in case we want to refer to other
-hostsor containers we talk to on the network
+Let's add more hosts into the container, i.e. we can add as many as needed in case we want to refer to other hosts or containers we talk to on the network
 
 ```bash
 $ sudo docker stop web00
