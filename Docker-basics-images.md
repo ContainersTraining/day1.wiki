@@ -259,7 +259,7 @@ Let's test if Apache works inside the container
 <html><body><h1>It works!</h1></body></html>
 ```
 
-Let's check what is inside the running container by executing interctive shell sessoin in the runnign container
+Let's check what is inside the running container by executing interactive shell sessoin in the runnign container
 
 ```bash
 $ sudo docker exec -it 8eaef3aed126 bash
