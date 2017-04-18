@@ -228,7 +228,7 @@ daemon        9      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
 daemon       10      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
 ```
 
-It seem running well, so let's see what is the IP address of the container
+It seems running well, so let's see what is the IP address of the container
 
 ```bash
 $ sudo docker inspect 8eaef3aed126 | grep '"IPAddress":'
@@ -258,3 +258,329 @@ Let's test if Apache works inside the container
 ```html
 <html><body><h1>It works!</h1></body></html>
 ```
+
+Let's check what is inside the running container by executing interctive shell sessoin in the runnign container
+
+```bash
+$ sudo docker exec -it 8eaef3aed126 bash
+root@8eaef3aed126:/usr/local/apache2# whoami
+root
+```
+```bash
+root@8eaef3aed126:/usr/local/apache2# pwd
+/usr/local/apache2
+```
+```bash
+root@8eaef3aed126:/usr/local/apache2# ps -ef
+```
+```bash
+UID         PID   PPID  C STIME TTY          TIME CMD
+root          1      0  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+daemon        8      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+daemon        9      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+daemon       10      1  0 22:32 ?        00:00:00 httpd -DFOREGROUND
+root         98      0  0 23:09 ?        00:00:00 bash
+root        105     98  0 23:10 ?        00:00:00 ps -ef
+```
+```bash
+root@8eaef3aed126:/usr/local/apache2# cat /etc/os-release
+```
+```bash
+PRETTY_NAME="Debian GNU/Linux 8 (jessie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="8"
+VERSION="8 (jessie)"
+ID=debian
+HOME_URL="http://www.debian.org/"
+SUPPORT_URL="http://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+```
+```bash
+root@8eaef3aed126:/usr/local/apache2# env
+```
+```bash
+HTTPD_VERSION=2.4.25
+HOSTNAME=8eaef3aed126
+NGHTTP2_VERSION=1.18.1-1
+HTTPD_PREFIX=/usr/local/apache2
+PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PWD=/usr/local/apache2
+SHLVL=1
+HOME=/root
+OPENSSL_VERSION=1.0.2k-1~bpo8+1
+HTTPD_ASC_URL=https://www.apache.org/dist/httpd/httpd-2.4.25.tar.bz2.asc
+HTTPD_SHA1=bd6d138c31c109297da2346c6e7b93b9283993d2
+HTTPD_BZ2_URL=https://www.apache.org/dyn/closer.cgi?action=download&filename=httpd/httpd-2.4.25.tar.bz2
+_=/usr/bin/env
+```
+
+Let's type `exit` and see what happens
+
+```bash
+root@8eaef3aed126:/usr/local/apache2# exit
+exit
+```
+```bash
+[user00@user00 ~]$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED    STATUS    PORTS  NAMES
+8eaef3aed126 docker.io/httpd "httpd-foreground" 43 min ago Up 43 min 80/tcp naughty_mayer
+```
+
+Now let's stop the container and re-start the container
+
+```bash
+$ sudo docker stop 8eaef3aed126
+8eaef3aed126
+
+$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED    STATUS    PORTS  NAMES
+
+$ sudo docker restart 8eaef3aed126
+8eaef3aed126
+
+$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED    STATUS    PORTS  NAMES
+8eaef3aed126 docker.io/httpd "httpd-foreground" 48 min ago Up 2s 80/tcp naughty_mayer
+```
+
+Let's stop the container then run it interactively and type `CTRL-C` after some time
+
+```bash
+$ sudo docker stop 8eaef3aed126
+8eaef3aed126
+
+$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED    STATUS    PORTS  NAMES
+
+$ sudo docker run -ti docker.io/httpd
+AH00558:
+httpd: Could not reliably determine the server's fully qualified domain name,
+using 172.17.0.3. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name,
+using 172.17.0.3. Set the 'ServerName' directive globally to suppress this message
+[Mon Apr 17 23:24:11.856018 2017] [mpm_event:notice] [pid 1:tid 140305631307648]
+AH00489: Apache/2.4.25 (Unix) configured -- resuming normal operations
+[Mon Apr 17 23:24:11.856580 2017] [core:notice] [pid 1:tid 140305631307648]
+AH00094: Command line: 'httpd -D FOREGROUND'
+
+
+
+^C[Mon Apr 17 23:25:03.803799 2017] [mpm_event:notice] [pid 1:tid 140305631307648] AH00491: caught SIGTERM, shutting down
+
+$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED    STATUS    PORTS  NAMES
+```
+
+> :exclamation: **NOTE**
+>
+> When running a container interactively without `-d` option and sending SIGTERM signal,
+> e.g. `CTRL-C` you shutdown the container completely
+
+Let's do it again but with `CTRL-P-Q` instead
+
+```bash
+$ sudo docker run -ti docker.io/httpd
+AH00558:
+httpd: Could not reliably determine the server's fully qualified domain name,
+using 172.17.0.3. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name,
+using 172.17.0.3. Set the 'ServerName' directive globally to suppress this message
+[Mon Apr 17 23:30:29.279463 2017]] [mpm_event:notice] [pid 1:tid 140305631307648]
+AH00489: Apache/2.4.25 (Unix) configured -- resuming normal operations
+[Mon Apr 17 23:30:29.279617 2017] [core:notice] [pid 1:tid 140305631307648]
+AH00094: Command line: 'httpd -D FOREGROUND'
+
+$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED    STATUS PORTS  NAMES
+5e1ce44345bf docker.io/httpd "httpd-foreground" 9s ago     Up 8s  80/tcp furious_minsky
+```
+
+Container is still running!
+
+Let's restart the other container!
+
+```bash
+$ sudo docker restart 8eaef3aed126
+8eaef3aed126
+
+$ sudo docker ps
+CONTAINER ID IMAGE           COMMAND            CREATED    STATUS    PORTS  NAMES
+5e1ce44345bf docker.io/httpd "httpd-foreground" 7 min ago  Up 7 min  80/tcp furious_minsky
+8eaef3aed126 docker.io/httpd "httpd-foreground" 59 min ago Up 2s     80/tcp naughty_mayer
+```
+
+Let's test both of them and let's use `docker network inspect command` to see IP address in the `"Containers"` section
+
+```bash
+$ sudo docker network inspect bridge
+...
+    "Containers": {
+        "5e1ce44345bf64139d48b0e35e054a1430fef6d4c9a6e27fb75e39316f06cc12": {
+            "Name": "furious_minsky",
+            "EndpointID": "638b2c78b10a78038ced2237c7173aef705e9e1e9dbfc844269e8458d272b9d9",
+            "MacAddress": "02:42:ac:11:00:03",
+            "IPv4Address": "172.17.0.3/16",
+            "IPv6Address": ""
+        },
+        "8eaef3aed126c23f94e57a5518acb73bc16f7bf3d316b0409f36771e3422f42b": {
+            "Name": "naughty_mayer",
+            "EndpointID": "c5155fd3a43d57340a83e61693391fffb34323d8dcd9a446b8dd3dcf6a8d4ee5",
+            "MacAddress": "02:42:ac:11:00:04",
+            "IPv4Address": "172.17.0.4/16",
+            "IPv6Address": ""
+        }
+    },
+...
+```
+
+```bash
+$ curl -s 172.17.0.3
+```
+
+```html
+<html><body><h1>It works!</h1></body></html>
+```
+
+```bash
+$ curl -s 172.17.0.4
+```
+
+```html
+<html><body><h1>It works!</h1></body></html>
+```
+
+## Work with the secure Docker image registry
+
+Login into secure private Docker training registry
+
+```bash
+$ sudo docker login training.rccosnult.biz:5000
+Username: xxxxx
+Password: yyyyy
+Login Succeeded
+```
+
+This is Docker image registry V2 API, work in progress, search API not available yet.
+
+We can see what is inside with `curl`
+
+```bash
+$ curl -u xxxx:yyyy https://training.rcconsult.biz:5000/v2/_catalog
+```
+
+```json
+{
+    "repositories": [
+        "dgsi/priv-registry",
+        "dgsi/rhel"
+    ]
+}
+```
+
+Let's pull an image
+
+```bash
+$ sudo docker pull training.rcconsult.biz:5000/dgsi/priv-registry:2
+Trying to pull repository training.rcconsult.biz:5000/dgsi/priv-registry ...
+2: Pulling from training.rcconsult.biz:5000/dgsi/priv-registry
+12a7970a6783: Pull complete
+bb9291d659e1: Pull complete
+4ab866128436: Pull complete
+b02e22b09c92: Pull complete
+80702e2b70f6: Pull complete
+
+$ sudo docker images
+REPOSITORY                                     TAG IMAGE ID     CREATED     SIZE
+training.rcconsult.biz:5000/dgsi/priv-registry 2   136c8b16df20 11 days ago 33.17 MB
+```
+
+Let's logout and pull the second image
+
+```bash
+$ sudo docker logout training.rcconsult.biz:5000
+Remove login credentials for training.rcconsult.biz:5000
+
+$ sudo docker pull training.rcconsult.biz:5000/dgsi/rhel
+Using default tag: latest
+Trying to pull repository training.rcconsult.biz:5000/dgsi/rhel ...
+Pulling repository training.rcconsult.biz:5000/dgsi/rhel
+Error: image dgsi/rhel:latest not found
+```
+
+We do not have any valid authentication for the registry so the message tells us it did not find an image, but it can't see it without a valid authentification or OAuth token.
+
+Let's login again
+
+```bash
+$ sudo docker login training.rccosnult.biz:5000
+Username: xxxxx
+Password: yyyyy
+Login Succeeded
+```
+
+Let's pull again
+
+```bash
+$ sudo docker pull training.rcconsult.biz:5000/dgsi/rhel
+Using default tag: latest
+Trying to pull repository training.rcconsult.biz:5000/dgsi/rhel ...
+latest: Pulling from training.rcconsult.biz:5000/dgsi/rhel
+d6f8da31915a: Pull complete
+6ee1a99f85dd: Pull complete
+Digest: sha256:e28cf6aa8cffe703f833b690fe3f50ff86a30451ee1d9601faac7b6c4ee8c991
+
+$ sudo docker images
+REPOSITORY                            TAG    IMAGE ID     CREATED     SIZE
+training.rcconsult.biz:5000/dgsi/rhel latest 59fd232b7e05 12 days ago 192.7 MB
+```
+
+## Push into a Docker image registry
+
+
+Let's archive our Apache HTTPD image in the private registry
+
+```bash
+$ sudo docker images
+REPOSITORY       TAG     IMAGE ID      CREATED      SIZE
+docker.io/httpd  latest  278cd55ca6c5  3 weeks ago  176.9 MB
+
+$ sudo docker tag 278cd55ca6c5 training.rcconsult.biz:5000/dgsi/httpd:user00
+
+$ sudo docker images
+REPOSITORY                             TAG    IMAGE ID     CREATED     SIZE
+docker.io/httpd                        latest 278cd55ca6c5 3 weeks ago 176.9 MB
+training.rcconsult.biz:5000/dgsi/httpd user00 278cd55ca6c5 3 weeks ago 176.9 MB
+
+$ sudo docker push training.rcconsult.biz:5000/dgsi/httpd
+The push refers to a repository [training.rcconsult.biz:5000/dgsi/httpd]
+73ff04cf8df5: Pushed
+e70070ad9b01: Pushed
+10cd1ea92057: Pushed
+b7fac20846c1: Pushed
+5789daa1c37d: Pushed
+aa4c186185aa: Pushed
+5d6cbe0dbcf9: Pushed
+user00: digest: sha256:95c9b9867ef3e4016647e1749eeda40cf0fa897ab9fbf0f40929f0ed9a794c02 size: 1780
+```
+
+```bash
+$ curl -u dgsi:dgsi https://training.rcconsult.biz:5000/v2/_catalog
+```
+
+```json
+{
+    "repositories": [
+        "dgsi/httpd",
+        "dgsi/priv-registry",
+        "dgsi/rhel"
+    ]
+}
+```
+
+
+
+
+
+
+
+
