@@ -4,5 +4,3 @@
 ## [Docker Basics - Information](Docker-basics-information)
 ## [Docker Basics - Images, Containers & Registry](Docker-basics-images)
 ## [Docker Networking](Docker-Networking)
-## [Docker Security](Docker-Security)
-## [Docker Resource Management](Docker-Resource-Management)
