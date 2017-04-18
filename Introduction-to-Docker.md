@@ -8,13 +8,13 @@
   * **Introduction: why, what, where, how, platforms, setup**
 * 10:20 - 10:40 <span style="color:green">COFFEE BREAK</span>
 * 10:20 - 12:00 *[Hands-on]*
-  * **Basic commands + images + registry**
+  * **Basic commands & information about Docker**
 * 12:00 - 14:00 <span style="color:green">LUNCH BREAK</span>
 * 14:00 - 15:30 *[Hands-on]*
-  * **Docker run-time: networking, persistent data**
+  * **Docker image manipulation**
 * 15:30 - 15:45 <span style="color:green">COFFEE BREAK</span>
 * 15:45 - 17:00 *[Hands-on]*
-  * **Docker run-time: resources, security**
+  * **Docker container run-time networking**
 
 ---
 
