@@ -9,7 +9,7 @@ Point your browser to the service
 https://go.rcconsult.biz/shell
 ```
 
-with login credentials dgsi/Training2017
+with login credentials dgsi/*****
 
 ![](img/shellinabox-auth.png)
 
@@ -17,7 +17,7 @@ Repeat your login credentials again on the login prompt.
 
 ![](img/shellinabox-login.png)
 
-You can do ssh to Azure VM for training with credentials userXZ/DGSIuserXZXZ
+You can do ssh to Azure VM for training with credentials userXZ/*****
 
 ![](img/shellinabox-azure.png)
 
